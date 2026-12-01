@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "slug": "synthetic-signal",
+  "date": "2026-01-07",
+  "title": "A small transmission",
+  "intro": "Synthetic fixture for a music dispatch. All artists and releases below are invented.",
+  "audience": "public",
+  "provenance": "public-sources",
+  "entries": [
+    {"artist": "Velvet Satellite", "title": "Low Orbit", "description": "A fictional collection of patient rhythms, warm bass, and late-night static.", "url": "https://example.org/releases/low-orbit"},
+    {"artist": "Paper Weather", "title": "After the Rain", "description": "Imaginary guitars and a melody that takes the long way home.", "url": "https://example.org/releases/after-the-rain"}
+  ]
+}

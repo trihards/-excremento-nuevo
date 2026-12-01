@@ -1,0 +1,19 @@
+name: Foundation checks
+on:
+  push:
+    branches: [main, codex/slice-1-foundation]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run validate
+      - run: npm run build -- --base-url https://example.org/
