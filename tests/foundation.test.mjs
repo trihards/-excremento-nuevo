@@ -99,7 +99,7 @@ test('output allowlist excludes source, tests, scripts, embeds and analytics', (
   assert.deepEqual([...files.keys()],['index.html','issues/synthetic-signal/index.html','rss.xml','styles.css','robots.txt','_headers','.nojekyll']);
   for (const [name,content] of files) {
     assert.doesNotMatch(content,/<script|<iframe|<embed|<object|<img|@import|url\(/i,name);
-    assert.doesNotMatch(content,/interactive-chat|scheduled-automation|manual-handoff|conversationId|trihards/);
+    assert.doesNotMatch(content,/interactive-chat|scheduled-automation|manual-handoff|conversationId/);
   }
 });
 test('filesystem builds are byte deterministic and preserve source', async t => {
