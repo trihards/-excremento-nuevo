@@ -1,6 +1,6 @@
 # Excremento Nuevo
 
-Slice 1: a deterministic, dependency-free static music dispatch generator. Source stays private. Nothing in this foundation deploys a website or changes a scheduled editorial automation.
+Slice 1: a deterministic, dependency-free static music dispatch generator. The repository is public. A GitHub Pages workflow is prepared to publish the generated site after successful checks on main. Scheduled editorial automation is unchanged.
 
 ## Run
 
@@ -51,6 +51,8 @@ Pattern checks cannot detect every personal name, address, opaque identifier, se
 
 ## Automation and hosting
 
-`.github/workflows/foundation-ci.yml` runs tests, validation and an empty production build on pushes/PRs or manual dispatch. It has read-only repository permissions, no cron, no deployment step, no uploaded artifact and no publishing secrets. Existing handoff test files are retained byte-for-byte and regression-tested. The Wednesday automation is untouched.
+`.github/workflows/foundation-ci.yml` runs read-only foundation checks. `.github/workflows/pages.yml` tests, validates, builds and packages only `dist/` on pull requests. It deploys only from `main` after the build succeeds; pull requests never publish. After this workflow is merged, each push to `main` publishes automatically, and manual dispatch from `main` can republish. GitHub Pages must use GitHub Actions as its source. The canonical URL is configured as `SITE_URL` in that workflow.
+
+Actions are pinned to reviewed commit IDs. Only the deploy job receives Pages publishing permissions, and no personal access token is required. There is no cron or content producer in this slice. Existing handoff test files are retained byte-for-byte and regression-tested. The Wednesday automation is untouched.
 
 See [docs/hosting.md](docs/hosting.md) for hosting options and the future unattended publishing path. Do not publish the repository root: only the freshly built output directory is a public artifact.

@@ -1,31 +1,42 @@
-# Hosting and eventual unattended publishing
+# GitHub Pages and unattended publishing
 
-No host is configured or deployed by slice 1. Source remains in the existing private repository. The public site is approved in principle; deployment is deferred.
+The repository is now public, and the owner has selected GitHub Actions as the Pages source. The prepared publishing workflow lives in `.github/workflows/pages.yml`. It becomes active for production when merged into `main`; adding it to a pull request does not deploy.
 
-## Options
+Canonical site URL: https://trihards.github.io/-excremento-nuevo/
 
-| Host | Private source and public site | Automation fit |
-| --- | --- | --- |
-| Cloudflare Pages | Supports private GitHub repos; connect only this repository | Automatic builds from the chosen production branch. Configure preview deployment behavior deliberately; disable previews until intended. Supports generated `_headers`. Recommended default for this static site. |
-| GitHub Pages | Private-repo Pages requires an eligible paid GitHub plan; the published site can be public | A future Actions workflow can upload only the generated directory and deploy it. Confirm plan eligibility first. `_headers` is not honored by Pages; the HTML still has CSP and referrer metadata. |
+## Publishing behavior
 
-Official references checked for this slice:
-- https://developers.cloudflare.com/pages/get-started/git-integration/
-- https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/
-- https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+1. A pull request runs all tests, validates `content/issues/`, builds with the canonical URL, and packages only `dist/`. The deploy job is skipped.
+2. A push to `main` runs the same checks, then publishes that run's artifact to the `github-pages` environment. Manual dispatch from `main` is also supported. Other refs cannot deploy.
+3. Failed tests, validation, build or artifact upload prevent deployment. A failed build leaves the existing deployed site unchanged.
+4. Production runs are serialized without cancelling an in-progress deployment. A pending run can be superseded by a newer pending run.
+5. Artifacts expire after one day. Source, fixtures and handoff files are not in the site artifact. Because the repository is public, those source files and GitHub build logs are independently public.
 
-The leading hyphen in the source repository name is preserved. A custom domain or host-selected site name can be independent of the source name. Both root URLs and subpaths are supported by `--base-url`.
+Only the deploy job has `pages: write` and `id-token: write`. The build has read-only repository access. Official actions are pinned by commit SHA. No personal access token or publishing secret is configured. There are no cron jobs, third-party embeds, analytics or external fonts. No changes are made to the Wednesday automation.
 
-## Future publishing path
+The first publication contains the empty archive message and an empty RSS feed. The synthetic fixture is tested but is never published by the production build.
 
-1. A dedicated producer uses approved public music sources and writes only schema-conforming issue JSON. Do not use private chats or personal listening histories as publishing input. Keep the Wednesday automation unchanged until a separate change is requested.
-2. Producer validates before committing to the private source repository. Reuse a stable slug for retries so one dispatch is not duplicated. A new issue must not accidentally overwrite another issue; producer must enforce immutable issue identity and deliberate corrections.
-3. A clean build runs tests, schema/application validation, then `npm run build -- --base-url <canonical-public-url>`. Any failure prevents deployment and leaves the last good site live. Use an output directory that does not already exist.
-4. Deploy only that generated directory, never the repository root, fixtures, private handoff files or source archive. Configure publishing permissions only for the chosen host and repository.
-5. Serialize deploys, skip unchanged content, record commit/build identity outside public HTML, retain the previous good deploy for rollback, and notify only on meaningful success/failure or needed intervention. Keep dates explicit and stable; do not stamp builds with the current time.
+## Settings and first deployment
 
-This can run without per-issue manual approval once a public-only producer, hosting setup and automated checks are in place. Foundation CI is not yet a publishing pipeline. Do not enable host analytics, tracking injections or third-party embeds during setup. Host access logs are a separate provider feature; evaluate retention settings at hosting setup.
+Keep Settings → Pages → Build and deployment → Source set to **GitHub Actions**. The `github-pages` environment should allow `main`. The deployment result supplies the final public URL. Custom-domain changes also require updating `SITE_URL` before rebuilding; the generator needs a trailing slash and the correct subpath.
 
-## Before enabling deployment
+GitHub Pages is free for public repositories. Its hosting does not honor the generated `_headers` file; HTML retains CSP and referrer-policy metadata. Do not rely on `_headers` for HTTP-level framing protection on Pages.
 
-Choose the host/canonical URL, implement and test the public-only producer and failed-build gate, confirm preview exposure settings, and exercise a rollback using synthetic content. These are implementation steps for the next slice, not changes performed here.
+## Corrections and rollback
+
+Commit a corrected issue or revert the responsible source change on `main`; the workflow rebuilds and republishes after successful checks. Keep the issue slug stable when correcting an issue so RSS identifiers do not change. If only the hosting deployment failed, rerun the failed deployment while its artifact exists; otherwise dispatch a fresh build from `main`. A live rollback drill has not been performed yet.
+
+## Remaining content automation
+
+A dedicated producer must use approved public music sources and write schema-conforming issue JSON. It must never ingest private conversations, private listening histories or personal contact details. Validate before committing, use stable issue identities for retries, skip unchanged content, and deliberately distinguish corrections from new issues.
+
+A producer using a GitHub App installation token or a narrowly scoped token can trigger the push workflow. A producer using a workflow's built-in `GITHUB_TOKEN` does not ordinarily trigger another push workflow; that arrangement needs an explicit supported workflow dispatch or a single combined workflow. No producer or token is configured here.
+
+Once the producer is connected, publishing can run without per-issue manual approval. The website build/deployment workflow does not research or write articles itself. Keep the existing Wednesday automation unchanged until a separate integration change is requested.
+
+## References and alternatives
+
+- GitHub custom Pages workflows: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+- Triggering workflows from workflows: https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-when-your-workflow-runs/triggering-a-workflow
+- GitHub Pages availability: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+- Cloudflare Pages remains an alternative if private-source hosting is desired later: https://developers.cloudflare.com/pages/get-started/git-integration/
