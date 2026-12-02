@@ -12,9 +12,17 @@ FEED = "https://daily.bandcamp.com/feed"
 LIMIT = 2 * 1024 * 1024
 
 
+class FeedRedirectError(ValueError):
+    pass
+
+
+class FeedFormatError(ValueError):
+    pass
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        raise ValueError("Feed redirects are not allowed")
+        raise FeedRedirectError("Feed redirects are not allowed")
 
 
 def parse_feed(data):
@@ -23,7 +31,7 @@ def parse_feed(data):
     # UTF-8 only; disallow DTD/entity expansion, including alternate encodings.
     text = data.decode("utf-8-sig")
     if "\x00" in text or "<!DOCTYPE" in text.upper() or "<!ENTITY" in text.upper():
-        raise ValueError("Unsafe XML")
+        raise FeedFormatError("Unsafe XML")
     root = ET.fromstring(text)
     if root.tag != "rss" or root.find("channel") is None:
         raise ValueError("Expected RSS channel")
@@ -76,6 +84,8 @@ if __name__ == "__main__":
     except Exception as error:
         # Do not echo remote payloads or environment details to CI logs.
         kind = type(error).__name__
+        if type(error) is ValueError:
+            kind = {"Feed too large": "FeedSizeError", "Expected RSS channel": "FeedRootError", "Too many feed items": "FeedItemLimitError", "Feed unavailable": "FeedStatusError"}.get(str(error), "ValueError")
         status = f" HTTP {error.code}" if isinstance(error, urllib.error.HTTPError) else ""
         print(f"Public feed failure: {kind}{status}.", file=sys.stderr)
         sys.exit(1)
