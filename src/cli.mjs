@@ -5,6 +5,7 @@ import { validateIssues } from './validate.mjs';
 import { generate } from './generate.mjs';
 
 export async function loadIssues(directory) {
+  if (directory instanceof URL) directory = fileURLToPath(directory);
   if ((await lstat(directory)).isSymbolicLink()) throw new Error('Input directory cannot be a symlink');
   const entries = await readdir(directory, {withFileTypes: true});
   const issues = [];
