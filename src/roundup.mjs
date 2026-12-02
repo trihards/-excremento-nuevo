@@ -77,7 +77,8 @@ async function main() {
   }
   console.log(await publishRoundup(directory, JSON.parse(feed.stdout), now) ? 'Saved a validated weekly roundup.' : 'No new eligible links; existing issues are unchanged.');
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(() => {
-  console.error('Weekly publishing stopped safely. Check public feed availability and validation; existing issues are retained.');
-  process.exitCode = 1;
-});
+// Article-feed publishing was withdrawn: keep pure functions for regression tests.
+// This also makes previously queued workflows harmless when they check out main.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  console.log('Article-feed publishing is disabled. No content was changed.');
+}
