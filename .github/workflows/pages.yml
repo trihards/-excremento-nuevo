@@ -61,7 +61,9 @@ jobs:
 
   build:
     needs: refresh
-    if: ${{ !cancelled() && (needs.refresh.result == 'success' || github.event_name == 'pull_request') }}
+    # A source outage must not prevent an already-validated manual issue from
+    # deploying on a push. The failed refresh still makes the run visibly fail.
+    if: ${{ !cancelled() && (needs.refresh.result == 'success' || github.event_name == 'pull_request' || github.event_name == 'push') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -89,7 +91,7 @@ jobs:
 
   deploy:
     # PRs can test/package, but never publish or receive deployment permissions.
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
