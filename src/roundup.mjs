@@ -5,6 +5,11 @@ import path from 'node:path';
 import { loadIssues } from './cli.mjs';
 import { publicURL, validateIssue } from './validate.mjs';
 
+const sources = new Map([
+  ['aquariumdrunkard.com', {name: 'Aquarium Drunkard', path: /^\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9-]+\/$/}],
+  ['daily.bandcamp.com', {name: 'Bandcamp Daily', path: /^\/(album-of-the-day|features|lists|best-of|tape-label-report|scene-report)\/[a-z0-9-]+$/}],
+]);
+
 // Each Wednesday starts one edition. Pushes and manual runs may retry that
 // edition, but cannot overwrite it or republish links from the archive.
 export function editionDate(now) {
@@ -27,10 +32,11 @@ export function makeRoundup(items, existing, now) {
     try {
       publicURL(item.url);
       const url = new URL(item.url);
-      if (url.hostname !== 'daily.bandcamp.com' || !/^\/(album-of-the-day|features|lists|best-of|tape-label-report|scene-report)\/[a-z0-9-]+$/.test(url.pathname) || seen.has(item.url)) continue;
+      const source = sources.get(url.hostname);
+      if (!source || !source.path.test(url.pathname) || seen.has(item.url)) continue;
       const entry = {
-        artist: 'Bandcamp Daily', title: item.title,
-        description: `From the public Bandcamp Daily feed, published ${new Date(timestamp).toISOString().slice(0, 10)}. Follow the link for the original music reporting and listening recommendations.`,
+        artist: source.name, title: item.title,
+        description: `From the public ${source.name} feed, published ${new Date(timestamp).toISOString().slice(0, 10)}. Follow the link for the original music reporting and listening recommendations.`,
         url: item.url,
       };
       // Apply the same text, privacy and URL rules before any file is written.
@@ -43,7 +49,7 @@ export function makeRoundup(items, existing, now) {
   if (!entries.length) return null;
   return validateIssue({
     schema_version: 1, slug, date, title: `Weekly crate notes · ${date}`,
-    intro: 'Coffee on, a few new rabbit holes ready. This automatic link roundup gathers recent music stories from Bandcamp Daily. The headlines and reporting belong to the credited source; these are reading and listening leads, not original reviews. Dig in wherever something catches your ear.',
+    intro: 'Coffee on, a few new rabbit holes ready. This automatic link roundup gathers recent stories from public music feeds. The headlines and reporting belong to the credited sources; these are reading and listening leads, not original reviews. Dig in wherever something catches your ear.',
     audience: 'public', provenance: 'public-sources', entries,
   });
 }

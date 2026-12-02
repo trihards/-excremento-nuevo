@@ -74,3 +74,38 @@ test('homepage contains latest listening links; hostile headlines stay escaped i
   for (const value of files.values()) assert.doesNotMatch(value, /<script>/);
   assert.match(files.get('rss.xml'), /&amp;lt;script&amp;gt;/);
 });
+
+test('Aquarium Drunkard articles receive correct credit and strict path checks', () => {
+  const good = {...item(), url:'https://aquariumdrunkard.com/2026/12/01/synthetic-record/'};
+  const issue = makeRoundup([good, {...good, url:'https://aquariumdrunkard.com/account/'}], [], now);
+  assert.equal(issue.entries.length, 1);
+  assert.equal(issue.entries[0].artist, 'Aquarium Drunkard');
+  assert.match(issue.entries[0].description, /public Aquarium Drunkard feed/);
+  assert.equal(makeRoundup([{...good,url:'https://aquariumdrunkard.com.evil.example/2026/12/01/synthetic-record/'}], [], now), null);
+});
+test('public feed fallback is bounded, handles empty feeds and propagates total failure', () => {
+  const script = `
+import sys
+sys.path.insert(0, 'src')
+import feed
+calls=[]
+def unavailable_then_ok(url):
+    calls.append(url)
+    if url == feed.FEEDS[0]: raise ValueError('synthetic failure')
+    return [{'title':'Synthetic'}]
+feed.fetch_one=unavailable_then_ok
+assert feed.fetch_feed() == [{'title':'Synthetic'}]
+assert calls == list(feed.FEEDS)
+feed.fetch_one=lambda url: [] if url == feed.FEEDS[0] else [{'title':'Fallback'}]
+assert feed.fetch_feed() == [{'title':'Fallback'}]
+feed.fetch_one=lambda url: []
+try:
+    feed.fetch_feed()
+except feed.FeedFormatError:
+    pass
+else:
+    raise AssertionError('empty feeds must fail')
+`;
+  const result = spawnSync('python3', ['-c', script], {encoding:'utf8', cwd:new URL('../', import.meta.url)});
+  assert.equal(result.status, 0, result.stderr);
+});
