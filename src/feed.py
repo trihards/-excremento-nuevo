@@ -5,6 +5,7 @@ import json
 import sys
 import time
 import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 
 FEED = "https://daily.bandcamp.com/feed"
@@ -72,7 +73,9 @@ if __name__ == "__main__":
         else:
             raise ValueError("Unexpected arguments")
         print(json.dumps(result, ensure_ascii=False))
-    except Exception:
+    except Exception as error:
         # Do not echo remote payloads or environment details to CI logs.
-        print("Public music feed could not be read safely.", file=sys.stderr)
+        kind = type(error).__name__
+        status = f" HTTP {error.code}" if isinstance(error, urllib.error.HTTPError) else ""
+        print(f"Public feed failure: {kind}{status}.", file=sys.stderr)
         sys.exit(1)

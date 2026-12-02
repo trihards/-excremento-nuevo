@@ -64,7 +64,11 @@ async function main() {
     return;
   }
   const feed = spawnSync('python3', [fileURLToPath(new URL('./feed.py', import.meta.url))], {encoding: 'utf8', timeout: 90000, maxBuffer: 3 * 1024 * 1024});
-  if (feed.status !== 0) throw new Error('Feed unavailable');
+  if (feed.status !== 0) {
+    const diagnostic = feed.stderr?.match(/^Public feed failure: [A-Za-z]+(?: HTTP \d{3})?\.$/m);
+    if (diagnostic) console.error(diagnostic[0]);
+    throw new Error('Feed unavailable');
+  }
   console.log(await publishRoundup(directory, JSON.parse(feed.stdout), now) ? 'Saved a validated weekly roundup.' : 'No new eligible links; existing issues are unchanged.');
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(() => {
