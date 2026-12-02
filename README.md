@@ -1,10 +1,10 @@
 # Excremento Nuevo
 
-Slice 1: a deterministic, dependency-free static music dispatch generator. The repository is public. A GitHub Pages workflow is prepared to publish the generated site after successful checks on main. Scheduled editorial automation is unchanged.
+A deterministic static music dispatch, published at https://trihards.github.io/-excremento-nuevo/. The homepage shows the latest issue in full; older issues and RSS remain available. GitHub Actions collects public music links and publishes weekly without an AI service, API key, or an open chat. The repository is public.
 
 ## Run
 
-Node.js 22+; tests also use Python 3's standard XML parser. No package installation is needed.
+Node.js 22+ and Python 3 (standard libraries only). No package installation is needed.
 
 ```sh
 npm test
@@ -25,7 +25,7 @@ Open `http://127.0.0.1:8000/`. The fixture is entirely invented and never includ
 
 ## Content contract
 
-Only `content/issues/*.json` is read by default, without recursion. It is intentionally empty until real public-source editorial content exists. `schemas/issue.schema.json` defines the issue contract. `tests/fixtures/synthetic-issue.json` is a complete example.
+Only `content/issues/*.json` is read by default, without recursion. It contains public-source dispatches and automatically collected weekly crate notes. `schemas/issue.schema.json` defines the issue contract. `tests/fixtures/synthetic-issue.json` is a complete example.
 
 Each issue has schema version 1, a unique stable lowercase slug, a real ISO date, title, introduction, `audience: public`, `provenance: public-sources`, and 1–30 music entries. Each entry contains artist, title, description and a canonical HTTPS source URL. All other fields are rejected. Plain text is escaped; HTML and Markdown are never interpreted. Dates are editorial publication dates at midnight UTC; placing an issue in this folder includes it immediately, even if its date is in the future. This is not a scheduling queue.
 
@@ -47,12 +47,22 @@ Use only public music reporting and public release links. Do not put personal co
 
 The application rejects common email/phone/SSN/token patterns and private-chat links. URLs reject credentials, query strings, fragments, non-HTTPS schemes, IP addresses, local/internal host spellings, private code/chat hosts, unsafe encoding and ambiguous spelling. URLs are validated without fetching them. DNS, redirect destinations and whether an arbitrary remote page is actually public are not verified. Conservative checks may reject legitimate text or links; choose clean canonical public links instead of weakening checks silently.
 
-Pattern checks cannot detect every personal name, address, opaque identifier, secret, or private anecdote. Automated publication must keep private sources out of the producer's inputs and enforce approved public sources upstream. Public artist/release names are intended editorial content. Slice 1 uses synthetic fixtures only and imports no chat transcript. HTML escaping and URL validation are defense in depth, not anonymization.
+Pattern checks cannot detect every personal name, address, opaque identifier, secret, or private anecdote. Automated publication must keep private sources out of the producer's inputs and enforce approved public sources upstream. Public artist/release names are intended editorial content. Tests use synthetic fixtures. The producer imports no chat transcript or private account data. HTML escaping and URL validation are defense in depth, not anonymization.
 
-## Automation and hosting
+## Automatic weekly publishing
 
-`.github/workflows/foundation-ci.yml` runs read-only foundation checks. `.github/workflows/pages.yml` tests, validates, builds and packages only `dist/` on pull requests. It deploys only from `main` after the build succeeds; pull requests never publish. After this workflow is merged, each push to `main` publishes automatically, and manual dispatch from `main` can republish. GitHub Pages must use GitHub Actions as its source. The canonical URL is configured as `SITE_URL` in that workflow.
+The public site and RSS are hosted on GitHub Pages, using Actions as the Pages source. `.github/workflows/pages.yml` runs every Wednesday at 17:17 UTC (09:17 Pacific standard time / 10:17 daylight time), on main updates, and through Actions → Build and publish Pages → Run workflow. GitHub may delay scheduled runs.
 
-Actions are pinned to reviewed commit IDs. Only the deploy job receives Pages publishing permissions, and no personal access token is required. There is no cron or content producer in this slice. Existing handoff test files are retained byte-for-byte and regression-tested. The Wednesday automation is untouched.
+The producer reads only `https://daily.bandcamp.com/feed`. It gathers up to five recent, previously unlinked features, album articles, lists and scene/tape reports. Only headlines, canonical source links and source publication dates are imported. Article bodies, images, embeds, authors, comments and account data are not imported. The roundup explicitly credits Bandcamp Daily and does not claim to be original criticism or personal listening recommendations. Manually written dispatches can still be added alongside these roundups.
 
-See [docs/hosting.md](docs/hosting.md) for hosting options and the future unattended publishing path. Do not publish the repository root: only the freshly built output directory is a public artifact.
+Each Wednesday starts one edition. A successful edition is immutable: later runs in that week skip it. With no eligible links, no empty issue is created. On feed/network/validation failure, the run fails, commits nothing, and the existing live site remains available. See the Actions run for diagnostics and rerun after the source recovers. GitHub workflow-failure notifications can be enabled in the repository owner's GitHub notification settings; the website does not send messages.
+
+The main-only refresh job runs tests, fetches a bounded feed, validates and builds before committing only new issue JSON. It has `contents: write`; pull requests skip that job and retain read-only permissions. The build uses the exact saved commit, and only the deployment job has Pages/OIDC publishing permissions. The same workflow builds and deploys because commits made with GitHub's built-in token do not trigger another push workflow. No personal access token or AI secret is needed. No force-push is used; concurrent main changes cause a safe push failure.
+
+`npm run roundup` performs the same collection locally, once per edition. It requires internet access. `npm test` is offline. Remote XML is size-limited, rejects redirects and DTD/entity declarations, and allows publication links only on the configured public source host and article paths. Invalid entries are skipped; all final content passes the existing schema, URL and privacy checks.
+
+Existing handoff files are retained byte-for-byte and regression-tested. The original Wednesday ChatGPT task is separate and unchanged; the website no longer depends on it. Its notifications may continue until it is paused in ChatGPT.
+
+Actions are pinned to reviewed commit IDs. Only generated output is deployed; do not publish the repository root. GitHub can disable scheduled workflows after 60 days of repository inactivity, so check Actions if the archive stops advancing. Successful weekly content commits keep the repository active.
+
+See [docs/hosting.md](docs/hosting.md) for hosting details.

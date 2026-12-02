@@ -121,8 +121,8 @@ test('overlapping directories and symlink inputs rejected', async t => {
   await assert.rejects(build(input,path.join(input,'new','dist'),base),/overlap/); assert.deepEqual(await readdir(input),[]); await assert.rejects(build(input,dir,base),/overlap/);
   await writeFile(path.join(dir,'outside.json'),JSON.stringify(copy())); await symlink(path.join(dir,'outside.json'),path.join(input,'issue.json')); await assert.rejects(loadIssues(input));
 });
-test('production content empty; handoff folder is not an issue source', async () => {
-  assert.deepEqual(await loadIssues(new URL('../content/issues/',import.meta.url)),[]); await assert.rejects(loadIssues(new URL('./',import.meta.url)));
+test('production content validates; handoff folder is not an issue source', async () => {
+  assert.ok((await loadIssues(new URL('../content/issues/',import.meta.url))).length > 0); await assert.rejects(loadIssues(new URL('./',import.meta.url)));
 });
 test('CLI rejects ambiguous options and requires explicit base URL', async () => {
   await assert.rejects(main(['build'])); await assert.rejects(main(['build','--secret','value'])); await assert.rejects(main(['validate','--input','a','--input','b']));

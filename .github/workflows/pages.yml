@@ -6,6 +6,9 @@ name: Build and publish Pages
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Wednesday, 09:17 Pacific standard time / 10:17 daylight time.
+    - cron: '17 17 * * 3'
 
 permissions:
   contents: read
@@ -19,7 +22,46 @@ env:
   SITE_URL: https://trihards.github.io/-excremento-nuevo/
 
 jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.revision.outputs.sha }}
+    steps:
+      - name: Check out current main
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Test before collecting public links
+        run: npm test
+      - name: Collect this week's public music links
+        run: npm run roundup
+      - name: Validate and build before saving
+        run: |
+          npm run validate
+          npm run build -- --out verified-site --base-url "$SITE_URL"
+      - name: Save only validated issue files
+        run: |
+          git add -- content/issues
+          if ! git diff --cached --quiet; then
+            git -c user.name='Excremento Nuevo publisher' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish weekly crate notes'
+            git push origin HEAD:main
+          fi
+      - name: Record exact published source
+        id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: refresh
+    if: ${{ !cancelled() && (needs.refresh.result == 'success' || github.event_name == 'pull_request') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,6 +69,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          ref: ${{ needs.refresh.outputs.sha || github.sha }}
       - name: Set up Node
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
