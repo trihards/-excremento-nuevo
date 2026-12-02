@@ -8,7 +8,7 @@ import urllib.request
 import urllib.error
 import xml.etree.ElementTree as ET
 
-FEED = "https://daily.bandcamp.com/feed"
+FEEDS = ("https://aquariumdrunkard.com/feed/", "https://daily.bandcamp.com/feed")
 LIMIT = 2 * 1024 * 1024
 
 
@@ -57,19 +57,32 @@ def parse_feed(data):
     return result
 
 
-def fetch_feed():
+def fetch_one(feed):
     opener = urllib.request.build_opener(NoRedirect)
-    for attempt in range(3):
+    for attempt in range(2):
         try:
-            request = urllib.request.Request(FEED, headers={"User-Agent": "ExcrementoNuevo/1.0 (public RSS reader)", "Accept": "application/rss+xml, application/xml, text/xml"})
-            with opener.open(request, timeout=25) as response:
+            request = urllib.request.Request(feed, headers={"User-Agent": "ExcrementoNuevo/1.0 (public RSS reader)", "Accept": "application/rss+xml, application/xml, text/xml"})
+            with opener.open(request, timeout=20) as response:
                 if response.status != 200:
                     raise ValueError("Feed unavailable")
                 return parse_feed(response.read(LIMIT + 1))
         except Exception:
-            if attempt == 2:
+            if attempt == 1:
                 raise
             time.sleep(2)
+
+
+def fetch_feed():
+    for index, feed in enumerate(FEEDS):
+        try:
+            items = fetch_one(feed)
+            if not items:
+                raise FeedFormatError("Empty feed")
+            return items
+        except Exception:
+            if index == len(FEEDS) - 1:
+                raise
+            print("Primary public feed unavailable; trying the approved fallback.", file=sys.stderr)
 
 
 if __name__ == "__main__":
