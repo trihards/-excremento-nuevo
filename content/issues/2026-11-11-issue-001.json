@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "slug": "2026-11-11-issue-001",
+  "date": "2026-11-11",
+  "title": "Issue 001: Opening the crates",
+  "intro": "The first dispatch: five catalog discoveries, from Cuban grooves to electronic experiments. Original discovery date November 11, 2026; listening searches are supplied for this reconstructed archive.",
+  "audience": "public",
+  "provenance": "public-sources",
+  "entries": [
+    {
+      "artist": "Grupo Los Yoyi",
+      "title": "Paco La Calle",
+      "description": "Start with Yoyi: Cuban rhythms meet electric textures and funk. A promising first stop for the curious crate digger.",
+      "url": "https://open.spotify.com/search/Grupo+Los+Yoyi+Paco+La+Calle"
+    },
+    {
+      "artist": "Dawuna",
+      "title": "Love Jaunt",
+      "description": "From Love's Arp: intimate, off-center soul with a wonderfully personal atmosphere.",
+      "url": "https://open.spotify.com/search/Dawuna+Love+Jaunt"
+    },
+    {
+      "artist": "Rim Kwaku Obeng",
+      "title": "Gas Line",
+      "description": "Explore Rim Arrives / International Funk for the meeting of Ghanaian rhythmic ideas and funk.",
+      "url": "https://open.spotify.com/search/Rim+Kwaku+Obeng+Gas+Line"
+    },
+    {
+      "artist": "Slow Magic",
+      "title": "Innocence",
+      "description": "A melodic electronic detour; a change of pace from the rhythm-section records.",
+      "url": "https://open.spotify.com/search/Slow+Magic+Innocence"
+    },
+    {
+      "artist": "Debit",
+      "title": "Assimilate",
+      "description": "The left-field corner of the crate: electronic texture and an invitation to listen beyond the familiar.",
+      "url": "https://open.spotify.com/search/Debit+Assimilate"
+    }
+  ]
+}
