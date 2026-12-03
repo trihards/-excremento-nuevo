@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "slug": "2026-12-02-issue-004",
+  "date": "2026-12-02",
+  "title": "Issue 004: Five records, five rabbit holes",
+  "intro": "Coffee on, records out. This week's crate takes us from Brazilian soul to Nigerian funk, Japanese pop, American soul and Belgian avant-pop. These are catalog discoveries for December 2, 2026, not new releases.",
+  "audience": "public",
+  "provenance": "public-sources",
+  "entries": [
+    {
+      "artist": "João Donato",
+      "title": "A Rã",
+      "description": "BRAZIL · 1973 · MPB / SOUL. From Quem É Quem. Donato makes sophisticated music feel effortless: the bass, piano and percussion seem to be having their own little conversation. Nobody needs to show off. Crate trail: Jardim Elétrico's Discos Escondidos feature on the album.",
+      "url": "https://open.spotify.com/search/Jo%C3%A3o%20Donato%20A%20R%C3%A3"
+    },
+    {
+      "artist": "William Onyeabor",
+      "title": "Something You Will Never Forget",
+      "description": "NIGERIA · 1970s · AFRO-FUNK. Originally from Crashes in Love; also available on Luaka Bop's Who Is William Onyeabor? compilation. Ten minutes of repetition that invites you to settle into the groove rather than rush toward the next song. Eccentricity with a purpose. Crate trail: Luaka Bop.",
+      "url": "https://williamonyeabor.bandcamp.com/album/world-psychedelic-classics-5-who-is-william-onyeabor"
+    },
+    {
+      "artist": "Yoshitaka Minami",
+      "title": "Monroe Walk",
+      "description": "JAPAN · 1979 · POP. Before city pop became an internet aesthetic, there were musicians making clever records out of jazz harmony, pop and Latin rhythms. Try this for the rhythmic swagger rather than the neon nostalgia. Original single released April 21, 1979, as documented by Disk Union.",
+      "url": "https://music.apple.com/us/song/1537347992"
+    },
+    {
+      "artist": "Ernie Hines",
+      "title": "Our Generation",
+      "description": "USA · 1972 · SOUL. From Electrified on We Produce. Warmth, conviction and a rhythm section that makes the whole thing move. Hip-hop heads may recognize the musical DNA from Pete Rock & CL Smooth's Straighten It Out. Crate trail: the Stax catalog and Light in the Attic's reissue listing.",
+      "url": "https://erniehines.bandcamp.com/track/our-generation"
+    },
+    {
+      "artist": "Véronique Vincent & Aksak Maboul",
+      "title": "Chez les Aborigènes",
+      "description": "BELGIUM · recorded 1980–83 · AVANT-POP. Released on Ex-Futur Album in 2014. The left-field excursion: playful instrumentation and the delightful sensation of musicians following rules nobody has explained to you. Crate trail: Crammed Discs.",
+      "url": "https://aksakmaboul.bandcamp.com/track/chez-les-aborig-nes"
+    }
+  ]
+}
