@@ -69,7 +69,7 @@ test('no eligible links creates no empty issue', async t => {
 test('homepage contains latest listening links; hostile headlines stay escaped in HTML and RSS', () => {
   const issue = makeRoundup([{...item(), title:'<script>alert("synthetic")</script>'}], [], now);
   const files = generate([issue], 'https://example.org/');
-  assert.match(files.get('index.html'), /Read \/ listen/);
+  assert.match(files.get('index.html'), /Listen on Bandcamp/);
   assert.match(files.get('index.html'), /&lt;script&gt;/);
   for (const value of files.values()) assert.doesNotMatch(value, /<script>/);
   assert.match(files.get('rss.xml'), /&amp;lt;script&amp;gt;/);
