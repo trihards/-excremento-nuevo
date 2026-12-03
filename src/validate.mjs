@@ -73,5 +73,6 @@ export function validateIssue(issue) {
 export function validateIssues(issues) {
   issues.forEach(validateIssue);
   if (new Set(issues.map(issue => issue.slug)).size !== issues.length) fail('issues', 'duplicate slug');
-  return [...issues].sort((a, b) => a.date === b.date ? (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0) : a.date > b.date ? -1 : 1);
+  const edition = issue => Number(issue.slug.match(/(?:^|-)issue-(\d+)$/)?.[1] ?? 0);
+  return [...issues].sort((a, b) => a.date === b.date ? (edition(b) - edition(a) || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0)) : a.date > b.date ? -1 : 1);
 }
