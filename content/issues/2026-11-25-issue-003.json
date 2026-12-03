@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "slug": "2026-11-25-issue-003",
+  "date": "2026-11-25",
+  "title": "Issue 003: Beirut, Brazil and beyond",
+  "intro": "Cassette-era Lebanese pop, Brazilian soul and three excursions into less familiar musical territory. Originally recommended November 25, 2026; commentary reconstructed from the dispatch.",
+  "audience": "public",
+  "provenance": "public-sources",
+  "entries": [
+    {
+      "artist": "Various Artists",
+      "title": "Habibi Funk 035: Beirut City Pop",
+      "description": "LEBANON · LATE 1970s–1980s · POP / SOUL / AOR. Start with Games — Someday. Habibi Funk brings together ten recordings from a community of musicians whose tapes often circulated among friends. The collection moves through pop, soul, jazz and rock, with several tracks that never had an official release. A rabbit hole with plenty of room to wander. Crate-digging credit and source: Habibi Funk Records; compilation released October 16, 2026.",
+      "url": "https://habibifunkrecords.bandcamp.com/album/habibi-funk-035-beirut-city-pop"
+    },
+    {
+      "artist": "Trio Ternura",
+      "title": "A Gira",
+      "description": "BRAZIL · 1973 · PERCUSSIVE SOUL. Next stop: a Brazilian single built around a mid-tempo meeting of funk, soul and percussion. Vampisoul has brought A Gira back on a 45 RPM reissue, remastered from the original tapes. Put this beside the Beirut compilation and see where the afternoon goes. Crate-digging credit and source: Vampisoul; reissue released September 17, 2025. The label page includes a listening link.",
+      "url": "https://vampisoul.bandcamp.com/album/a-gira"
+    },
+    {
+      "artist": "Fine",
+      "title": "Get In",
+      "description": "From Jazz Dreams: intimate, slightly dislocated Copenhagen pop.",
+      "url": "https://open.spotify.com/search/Fine+Get+In"
+    },
+    {
+      "artist": "Mitsune",
+      "title": "Mitsune Ondo",
+      "description": "Japanese folk instrumentation meets theatrical rhythmic psychedelia.",
+      "url": "https://open.spotify.com/search/Mitsune+Mitsune+Ondo"
+    },
+    {
+      "artist": "Visible Cloaks",
+      "title": "Kajyadhi-fu bushi (Visible Cloaks Rework)",
+      "description": "An Okinawan traditional melody filtered through electronics.",
+      "url": "https://open.spotify.com/search/Visible+Cloaks+Kajyadhi-fu+bushi"
+    }
+  ]
+}
