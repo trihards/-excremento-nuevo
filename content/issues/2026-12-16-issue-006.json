@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "slug": "2026-12-16-issue-006",
+  "date": "2026-12-16",
+  "title": "Issue 006: Good grooves for questionable weather",
+  "intro": "Three picks from independent soul labels. A little piano, a little vintage guitar, and plenty of melody.",
+  "audience": "public",
+  "provenance": "public-sources",
+  "entries": [
+    {
+      "artist": "Pale Jay & Okonski",
+      "title": "By The Lake",
+      "description": "A bittersweet piano melody, soulful falsetto and a laid-back beat. Crate trail: Colemine Records and Steve Okonski.",
+      "url": "https://palejay.bandcamp.com/track/by-the-lake"
+    },
+    {
+      "artist": "Bobby Oroza",
+      "title": "This Love",
+      "description": "Intimate vocals, understated electric guitar and a slow vintage soul groove. Crate trail: Timmion Records, Big Crown Records and Cold Diamond & Mink.",
+      "url": "https://bobbyoroza.bandcamp.com/track/this-love-2"
+    },
+    {
+      "artist": "Thee Sacred Souls",
+      "title": "Weak For Your Love",
+      "description": "Tender melodies and unhurried romantic soul. Crate trail: Bosco Mann's Penrose Records.",
+      "url": "https://theesacredsouls.bandcamp.com/track/weak-for-your-love"
+    }
+  ]
+}
