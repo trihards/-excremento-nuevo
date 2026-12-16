@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "slug": "2026-12-09-issue-005",
+  "date": "2026-12-09",
+  "title": "Issue 005: Songs worth keeping",
+  "intro": "Four catalog discoveries with melody, warmth and a little rhythmic swagger: Indonesian soul, understated pop, vintage-leaning rock and a rocksteady reinterpretation.",
+  "audience": "public",
+  "provenance": "public-sources",
+  "entries": [
+    {
+      "artist": "Thee Marloes",
+      "title": "I Know",
+      "description": "A midtempo soul burner from Surabaya, Indonesia. Crate trail: Big Crown Records.",
+      "url": "https://theemarloes.bandcamp.com/track/i-know"
+    },
+    {
+      "artist": "Benny Sings",
+      "title": "Nobody’s Fault (feat. Tom Misch)",
+      "description": "A breezy, melodic pop collaboration with a light touch. Crate trail: Stones Throw Records.",
+      "url": "https://bennysings.bandcamp.com/track/nobody-s-fault"
+    },
+    {
+      "artist": "The Heavy Heavy",
+      "title": "Go Down River",
+      "description": "Sun-warmed, vintage-leaning rock with an inviting melody. Crate trail: the band's ATO Records Bandcamp catalog.",
+      "url": "https://theheavyheavy.bandcamp.com/track/go-down-river-5"
+    },
+    {
+      "artist": "Andre Cruz & The Black Diamond Rhythm Band",
+      "title": "Can I Call You Rose?",
+      "description": "A rocksteady take on the sweet soul song originally recorded by Thee Sacred Souls. Crate trail: producer Chris Lujan and Lugnut Brand Records.",
+      "url": "https://andrecruzchrislujan.bandcamp.com/album/can-i-call-you-rose-b-w-i-like-the-way-you-love-me"
+    }
+  ]
+}
