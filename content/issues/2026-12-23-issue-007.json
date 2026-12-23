@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "slug": "2026-12-23-issue-007",
+  "date": "2026-12-23",
+  "title": "Issue 007: A little warmth",
+  "intro": "Three songs for the quieter end of December: sweet soul, California guitar harmonies and a love letter to old records.",
+  "audience": "public",
+  "provenance": "public-sources",
+  "entries": [
+    {
+      "artist": "The Bees",
+      "title": "I Love You (Live @IAH)",
+      "description": "A hypnotic, bittersweet soul ballad from the Isle of Wight band, captured live. Crate trail: Raza del Soul / NEW Low-rider Oldies and the band's official Bandcamp.",
+      "url": "https://thebeesofficial.bandcamp.com/track/i-love-you-live-iah"
+    },
+    {
+      "artist": "Mapache",
+      "title": "Life On Fire",
+      "description": "California folk-rock with close vocal harmonies, guitars and a simple, affectionate refrain. Crate trail: Yep Roc Records and songwriters Clay Finch and Sam Blasucci.",
+      "url": "https://mapachesounds.bandcamp.com/track/life-on-fire"
+    },
+    {
+      "artist": "Amahla",
+      "title": "Old Soul",
+      "description": "A soulful tribute to the records that shaped a singer, with a recurring melodic refrain. Crate trail: Amahla's independent Bandcamp release, produced by Seymour Milton, Mahalia Changlee and Nathan Johnson.",
+      "url": "https://amahla.bandcamp.com/track/old-soul"
+    }
+  ]
+}
