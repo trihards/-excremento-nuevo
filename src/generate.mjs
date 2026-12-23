@@ -18,7 +18,7 @@ const serviceLabel = value => {
   if (matches('deezer.com')) return 'Deezer';
   return host.replace(/^www\./, '');
 };
-const entryHTML = entry => `<section class="entry"><h2>${escape(entry.artist)} — ${escape(entry.title)}</h2><p>${escape(entry.description)}</p><p><a href="${escape(entry.url)}" rel="noopener noreferrer" referrerpolicy="no-referrer">Listen on ${escape(serviceLabel(entry.url))}</a></p></section>`;
+const entryHTML = entry => `<section class="entry"><h2>${escape(entry.artist)} — ${escape(entry.title)}</h2><p>${escape(entry.description)}</p><p><a href="${escape(entry.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Listen on ${escape(serviceLabel(entry.url))}</a></p></section>`;
 function page(title, body, root, canonical) {
   return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="${escape(csp)}"><title>${escape(title)} · ${name}</title><meta name="description" content="${description}"><link rel="canonical" href="${escape(canonical)}"><link rel="stylesheet" href="${root}styles.css"><link rel="alternate" type="application/rss+xml" title="${name}" href="${root}rss.xml"></head><body><a class="skip" href="#content">Skip to content</a><header><a href="${root}index.html">${name}</a><nav aria-label="Main"><a href="${root}index.html">Dispatches</a> · <a href="${root}rss.xml">RSS feed</a></nav></header><main id="content">${body}</main><footer>Music worth passing along. No tracking. No embeds.</footer></body></html>\n`;
 }
