@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "slug": "2026-12-30-issue-008",
+  "date": "2026-12-30",
+  "title": "Issue 008: One more spin",
+  "intro": "Three songs to close the year: California folk-pop, Nigerian soul and London funk. A melody to linger over and two reasons to get moving.",
+  "audience": "public",
+  "provenance": "public-sources",
+  "entries": [
+    {
+      "artist": "Sylvie",
+      "title": "Falls On Me",
+      "description": "Marina Allen's vocals carry a gently unfolding Laurel Canyon-style melody. Crate trail: Ryan Leas, Stereogum, August 24, 2021; Terrible Records.",
+      "url": "https://sylvie-music.bandcamp.com/track/falls-on-me"
+    },
+    {
+      "artist": "The Lijadu Sisters",
+      "title": "Come On Home",
+      "description": "Interwoven vocals, a buoyant rhythm and a chorus worth coming back for. Crate trail: Numero Group's July 18, 2024 NTS radio selection and Horizon Unlimited reissue.",
+      "url": "https://music.apple.com/us/song/1715054583"
+    },
+    {
+      "artist": "Cymande",
+      "title": "Bra",
+      "description": "A nimble bass-led funk groove and an affirmative vocal refrain. Crate trail: Mr Bongo's 2018 seven-inch reissue.",
+      "url": "https://open.spotify.com/track/6tkSDxoNHMQ6eoeJGB2Q22"
+    }
+  ]
+}
